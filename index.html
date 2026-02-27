@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LuminaDent – Modern dental care with excellence and comfort. Book your appointment today." />
+  <title>LuminaDent | Modern Dental Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════════════════════
+       RESET & BASE
+    ═══════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f9f7f3;
+      --ivory: #f2ede6;
+      --dark: #1a1a1a;
+      --dark-soft: #2e2e2e;
+      --accent: #7a6248;
+      --accent-light: #c9b49a;
+      --text: #3d3d3d;
+      --text-light: #7a7a7a;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.08);
+      --transition: 0.35s ease;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    address { font-style: normal; }
+
+    /* Pages — show/hide via JS */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ═══════════════════════════════════════════
+       TYPOGRAPHY HELPERS
+    ═══════════════════════════════════════════ */
+    .label {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3 { font-family: var(--font-serif); line-height: 1.15; color: var(--dark); }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 300; }
+    h2 { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 300; }
+    h3 { font-size: 1.3rem; font-weight: 400; }
+    em { font-style: italic; }
+
+    /* ═══════════════════════════════════════════
+       LAYOUT UTILITIES
+    ═══════════════════════════════════════════ */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 clamp(1rem, 5vw, 3rem);
+    }
+
+    .section-gap { padding: clamp(4rem, 8vw, 7rem) 0; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-header h2 { margin-top: 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .center-cta { text-align: center; margin-top: 3rem; }
+
+    /* ═══════════════════════════════════════════
+       BUTTONS
+    ═══════════════════════════════════════════ */
+    .btn-primary {
+      display: inline-block;
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 14px 28px;
+      border-radius: 100px;
+      border: 1.5px solid var(--dark);
+      transition: background var(--transition), color var(--transition);
+    }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .btn-ghost {
+      display: inline-block;
+      background: transparent;
+      color: var(--white);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 14px 28px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+
+    .btn-large { padding: 18px 40px; font-size: 0.95rem; }
+
+    .btn-book {
+      display: inline-block;
+      background: var(--dark);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 100px;
+      border: 1.5px solid var(--dark);
+      transition: background var(--transition);
+    }
+    .btn-book:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ═══════════════════════════════════════════
+       HEADER
+    ═══════════════════════════════════════════ */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1rem, 5vw, 3rem);
+      height: 72px;
+      background: rgba(249,247,243,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: box-shadow var(--transition);
+    }
+    .site-header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--dark);
+    }
+    .logo-icon { color: var(--accent); font-size: 1rem; }
+    .logo em { font-style: italic; color: var(--accent); }
+
+    .primary-nav ul {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-link {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--text);
+      position: relative;
+      transition: color var(--transition);
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--accent); }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ═══════════════════════════════════════════
+       MOBILE MENU
+    ═══════════════════════════════════════════ */
+    .mobile-menu {
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      z-index: 99;
+      background: var(--cream);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 2rem clamp(1rem, 5vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transform: translateY(-120%);
+      transition: transform 0.4s ease;
+    }
+    .mobile-menu.open { transform: translateY(0); }
+    .mobile-menu ul { display: flex; flex-direction: column; gap: 1rem; }
+    .mobile-menu a { font-size: 1.1rem; font-family: var(--font-serif); }
+    .mobile-menu .btn-book { align-self: flex-start; }
+
+    /* ═══════════════════════════════════════════
+       REVEAL ANIMATION
+    ═══════════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* ═══════════════════════════════════════════
+       HERO (HOME)
+    ═══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg { position: absolute; inset: 0; }
+    .hero-image-wrap { position: absolute; inset: 0; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.35) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(1.5rem, 8vw, 7rem);
+      max-width: 720px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 1rem;
+      max-width: 440px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      right: clamp(1.5rem, 5vw, 4rem);
+      z-index: 2;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--white);
+    }
+    .hero-badge span:first-child { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 300; }
+    .hero-badge span:last-child { font-size: 0.72rem; letter-spacing: 0.1em; opacity: 0.7; }
+
+    /* ═══════════════════════════════════════════
+       INTRO STRIP
+    ═══════════════════════════════════════════ */
+    .intro-strip {
+      background: var(--dark);
+      padding: 3rem clamp(1rem, 5vw, 3rem);
+    }
+    .intro-grid {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+    .intro-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .intro-stat strong {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--white);
+    }
+    .intro-stat span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.08em;
+    }
+
+    /* ═══════════════════════════════════════════
+       SERVICES
+    ═══════════════════════════════════════════ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .service-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+
+    .service-icon {
+      font-size: 1.6rem;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .service-card h3 { font-size: 1.1rem; }
+    .service-card p { font-size: 0.85rem; color: var(--text-light); flex: 1; }
+
+    .card-link {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent);
+      transition: letter-spacing var(--transition);
+    }
+    .card-link:hover { letter-spacing: 0.04em; }
+
+    /* ═══════════════════════════════════════════
+       WHY US
+    ═══════════════════════════════════════════ */
+    .why-us {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .why-image-col {
+      position: relative;
+      min-height: 560px;
+    }
+    .why-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .why-accent-card {
+      position: absolute;
+      bottom: 2rem;
+      right: -1.5rem;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.8rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: center;
+    }
+    .accent-num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--accent);
+    }
+    .why-accent-card span:last-child {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      letter-spacing: 0.06em;
+    }
+
+    .why-content {
+      padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 6vw, 5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+    .why-content h2 { margin: 0; }
+    .why-content > p { color: var(--text-light); font-size: 0.95rem; }
+
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin: 0.5rem 0;
+    }
+    .why-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .check {
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════ */
+    .testimonials { background: var(--ivory); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .stars { color: var(--accent); letter-spacing: 2px; font-size: 0.9rem; }
+    .testimonial-card p { font-size: 0.92rem; color: var(--text); font-style: italic; flex: 1; line-height: 1.7; }
+    .testimonial-card footer { font-size: 0.78rem; color: var(--text-light); }
+    .testimonial-card footer span { color: var(--accent); }
+
+    /* ═══════════════════════════════════════════
+       CTA BAND
+    ═══════════════════════════════════════════ */
+    .cta-band {
+      background: var(--dark);
+      padding: clamp(4rem, 7vw, 6rem) 0;
+    }
+    .cta-band-inner {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .cta-band-inner h2 { color: var(--white); }
+    .cta-band-inner p { color: rgba(255,255,255,0.6); max-width: 440px; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    .site-footer {
+      background: #111;
+      color: rgba(255,255,255,0.65);
+      padding-top: clamp(3rem, 6vw, 5rem);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand .logo { color: var(--white); margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+
+    .social-links {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .social-links a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      transition: border-color var(--transition), color var(--transition);
+    }
+    .social-links a:hover { border-color: var(--accent-light); color: var(--accent-light); }
+
+    .footer-col h3 {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.2rem;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col a { font-size: 0.85rem; transition: color var(--transition); }
+    .footer-col a:hover { color: var(--accent-light); }
+
+    .footer-col address p { font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.6; }
+    .hours { margin-top: 0.8rem; font-size: 0.82rem; line-height: 1.7; }
+    .hours strong { color: rgba(255,255,255,0.8); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem clamp(1rem, 5vw, 3rem);
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ═══════════════════════════════════════════
+       PAGE HERO (inner pages)
+    ═══════════════════════════════════════════ */
+    .page-hero {
+      position: relative;
+      height: 52vh;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; inset: 0;
+    }
+    .page-hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(1.5rem, 8vw, 7rem) 4rem;
+    }
+    .page-hero-content h1 { color: var(--white); }
+    .page-hero-content p { color: rgba(255,255,255,0.7); max-width: 480px; margin-top: 0.5rem; }
+
+    /* ═══════════════════════════════════════════
+       ABOUT — CLINIC INTRO
+    ═══════════════════════════════════════════ */
+    .text-col { display: flex; flex-direction: column; gap: 1rem; }
+    .text-col h2 { margin: 0; }
+    .text-col p { color: var(--text-light); font-size: 0.95rem; }
+
+    .image-col img {
+      border-radius: var(--radius);
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT — MISSION VISION VALUES
+    ═══════════════════════════════════════════ */
+    .mvv { background: var(--ivory); }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .mvv-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .mvv-icon { font-size: 1.8rem; color: var(--accent); }
+    .mvv-card h3 { font-size: 1.2rem; }
+    .mvv-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ═══════════════════════════════════════════
+       ABOUT — TEAM
+    ═══════════════════════════════════════════ */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .team-card:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+
+    .team-img-wrap {
+      height: 240px;
+      overflow: hidden;
+    }
+    .team-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .team-card:hover .team-img-wrap img { transform: scale(1.04); }
+
+    .team-info {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .team-info h3 { font-size: 1rem; }
+    .team-role {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .team-info p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; margin-top: 0.3rem; }
+
+    /* ═══════════════════════════════════════════
+       SERVICES PAGE
+    ═══════════════════════════════════════════ */
+    .services-full-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .service-card-full {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .service-card-full:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
+    .service-card-full .service-icon { font-size: 2rem; }
+    .service-card-full h3 { font-size: 1.15rem; }
+    .service-card-full p { font-size: 0.875rem; color: var(--text-light); line-height: 1.7; flex: 1; }
+
+    /* ═══════════════════════════════════════════
+       CONTACT PAGE
+    ═══════════════════════════════════════════ */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-info h2 { margin: 0; }
+    .contact-info > p { color: var(--text-light); font-size: 0.95rem; }
+
+    .contact-details { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-detail {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      background: var(--ivory);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text h4 {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .contact-detail-text p, .contact-detail-text a {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .contact-form-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .contact-form-wrap h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 1rem;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--dark);
+      background: var(--cream);
+      border: 1.5px solid rgba(0,0,0,0.1);
+      border-radius: 8px;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit { width: 100%; justify-content: center; cursor: pointer; font-size: 0.9rem; }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .intro-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-us { grid-template-columns: 1fr; }
+      .why-image-col { min-height: 380px; }
+      .why-accent-card { right: 1rem; }
+      .testimonials-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .two-col { grid-template-columns: 1fr; }
+      .mvv-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .services-full-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .primary-nav { display: none; }
+      .btn-book { display: none; }
+      .hamburger { display: flex; }
+      .services-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+      .team-grid { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; }
+      .services-full-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── Nav tabs (page switcher) ── */
+    .page-tabs {
+      display: none; /* hidden — navigation done via header links */
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- ───────── HEADER ───────── -->
+  <header class="site-header" role="banner" id="site-header">
+    <a href="#" class="logo" onclick="showPage('home'); return false;" aria-label="LuminaDent Home">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Lumina<em>Dent</em></span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <ul role="list">
+        <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home'); return false;">Home</a></li>
+        <li><a href="#" class="nav-link" data-page="about" onclick="showPage('about'); return false;">About</a></li>
+        <li><a href="#" class="nav-link" data-page="services" onclick="showPage('services'); return false;">Services</a></li>
+        <li><a href="#" class="nav-link" data-page="contact" onclick="showPage('contact'); return false;">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="btn-book" onclick="showPage('contact'); return false;" aria-label="Book an appointment">Book Appointment</a>
+    <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- ───────── MOBILE MENU ───────── -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul role="list">
+      <li><a href="#" onclick="showPage('home'); closeMobile(); return false;">Home</a></li>
+      <li><a href="#" onclick="showPage('about'); closeMobile(); return false;">About</a></li>
+      <li><a href="#" onclick="showPage('services'); closeMobile(); return false;">Services</a></li>
+      <li><a href="#" onclick="showPage('contact'); closeMobile(); return false;">Contact</a></li>
+    </ul>
+    <a href="#" class="btn-book" onclick="showPage('contact'); closeMobile(); return false;">Book Appointment</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: HOME
+  ═══════════════════════════════════════════ -->
+  <div class="page active" id="page-home">
+    <main id="main-home">
+
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-bg">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1800&auto=format&fit=crop"
+                 alt="Modern dental clinic interior" class="hero-img" loading="eager" />
+            <div class="hero-overlay"></div>
+          </div>
+        </div>
+        <div class="hero-content">
+          <p class="hero-eyebrow reveal">Excellence in Dental Care</p>
+          <h1 id="hero-heading" class="reveal reveal-delay-1">Modern Dental Care<br /><em>with Comfort &amp; Precision</em></h1>
+          <p class="hero-sub reveal reveal-delay-2">We combine advanced technology with a gentle touch to give you a smile you're proud to share.</p>
+          <div class="hero-ctas reveal reveal-delay-3">
+            <a href="#" class="btn-primary" onclick="showPage('contact'); return false;">Book Appointment</a>
+            <a href="#" class="btn-ghost" onclick="showPage('services'); return false;">Our Services</a>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span>20+ Years</span>
+          <span>of Excellence</span>
+        </div>
+      </section>
+
+      <!-- INTRO STRIP -->
+      <section class="intro-strip">
+        <div class="intro-grid">
+          <div class="intro-stat reveal"><strong>4,800+</strong><span>Happy Patients</span></div>
+          <div class="intro-stat reveal reveal-delay-1"><strong>12</strong><span>Specialist Dentists</span></div>
+          <div class="intro-stat reveal reveal-delay-2"><strong>98%</strong><span>Satisfaction Rate</span></div>
+          <div class="intro-stat reveal reveal-delay-3"><strong>20+</strong><span>Years of Care</span></div>
+        </div>
+      </section>
+
+      <!-- SERVICES PREVIEW -->
+      <section class="services-preview section-gap" aria-labelledby="services-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="label">What We Offer</p>
+            <h2 id="services-heading">Comprehensive Dental Services</h2>
+          </div>
+          <div class="services-grid">
+            <article class="service-card reveal">
+              <div class="service-icon">⬡</div>
+              <h3>General Dentistry</h3>
+              <p>Routine check-ups, cleanings, and preventive care to keep your smile healthy for life.</p>
+              <a href="#" class="card-link" onclick="showPage('services'); return false;">Learn more →</a>
+            </article>
+            <article class="service-card reveal reveal-delay-1">
+              <div class="service-icon">◈</div>
+              <h3>Cosmetic Dentistry</h3>
+              <p>Veneers, bonding, and smile makeovers crafted to reveal your best smile.</p>
+              <a href="#" class="card-link" onclick="showPage('services'); return false;">Learn more →</a>
+            </article>
+            <article class="service-card reveal reveal-delay-2">
+              <div class="service-icon">◭</div>
+              <h3>Orthodontics</h3>
+              <p>Clear aligners and traditional braces for a perfectly aligned, confident smile.</p>
+              <a href="#" class="card-link" onclick="showPage('services'); return false;">Learn more →</a>
+            </article>
+            <article class="service-card reveal reveal-delay-3">
+              <div class="service-icon">⬨</div>
+              <h3>Dental Implants</h3>
+              <p>Permanent, natural-looking tooth replacement with titanium precision implants.</p>
+              <a href="#" class="card-link" onclick="showPage('services'); return false;">Learn more →</a>
+            </article>
+          </div>
+          <div class="center-cta reveal">
+            <a href="#" class="btn-primary" onclick="showPage('services'); return false;">View All Services</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY US -->
+      <section class="why-us section-gap" aria-labelledby="why-heading">
+        <div class="why-image-col">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffbb0b78d8c?w=900&auto=format&fit=crop"
+               alt="Friendly dentist consulting with a smiling patient" class="why-img" loading="lazy" />
+          <div class="why-accent-card">
+            <span class="accent-num">★ 4.9</span>
+            <span>Patient Rating</span>
+          </div>
+        </div>
+        <div class="why-content reveal">
+          <p class="label">Why Choose Us</p>
+          <h2 id="why-heading">A Clinic Built<br /><em>Around You</em></h2>
+          <p>At LuminaDent, every detail is designed for your comfort—from our calming environment to our cutting-edge technology and compassionate team.</p>
+          <ul class="why-list" role="list">
+            <li><span class="check">✓</span>State-of-the-art digital X-rays &amp; 3D scanning</li>
+            <li><span class="check">✓</span>Gentle, pain-free treatment approach</li>
+            <li><span class="check">✓</span>Flexible evening &amp; weekend appointments</li>
+            <li><span class="check">✓</span>Multiple insurance plans accepted</li>
+          </ul>
+          <a href="#" class="btn-primary" onclick="showPage('about'); return false;">Meet Our Team</a>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="testimonials section-gap" aria-labelledby="testimonials-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="label">Patient Stories</p>
+            <h2 id="testimonials-heading">What Our Patients Say</h2>
+          </div>
+          <div class="testimonials-grid">
+            <blockquote class="testimonial-card reveal">
+              <div class="stars">★★★★★</div>
+              <p>"The team at LuminaDent transformed my smile completely. I hadn't smiled in photos for years—now I can't stop."</p>
+              <footer><cite>— Sarah M., <span>Cosmetic Patient</span></cite></footer>
+            </blockquote>
+            <blockquote class="testimonial-card reveal reveal-delay-1">
+              <div class="stars">★★★★★</div>
+              <p>"Finally a dentist who listened. The implant procedure was so smooth and painless. Absolutely life-changing."</p>
+              <footer><cite>— James K., <span>Implant Patient</span></cite></footer>
+            </blockquote>
+            <blockquote class="testimonial-card reveal reveal-delay-2">
+              <div class="stars">★★★★★</div>
+              <p>"My children actually look forward to their appointments here. The staff is warm, professional, and incredibly gentle."</p>
+              <footer><cite>— Maria L., <span>Family Patient</span></cite></footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA BAND -->
+      <section class="cta-band" aria-labelledby="cta-home-heading">
+        <div class="container">
+          <div class="cta-band-inner reveal">
+            <h2 id="cta-home-heading">Ready for a Healthier, Brighter Smile?</h2>
+            <p>Book your consultation today and take the first step toward the smile you deserve.</p>
+            <a href="#" class="btn-primary btn-large" onclick="showPage('contact'); return false;">Schedule an Appointment</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-grid container">
+        <div class="footer-brand">
+          <a href="#" class="logo" onclick="showPage('home'); return false;"><span class="logo-icon">✦</span><span class="logo-text">Lumina<em>Dent</em></span></a>
+          <p>Modern dental care designed around your comfort, confidence, and long-term health.</p>
+          <div class="social-links"><a href="#">f</a><a href="#">◎</a><a href="#">✕</a></div>
+        </div>
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+            <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+            <li><a href="#" onclick="showPage('services'); return false;">Services</a></li>
+            <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Services</h3>
+          <ul>
+            <li><a href="#" onclick="showPage('services'); return false;">General Dentistry</a></li>
+            <li><a href="#" onclick="showPage('services'); return false;">Cosmetic Dentistry</a></li>
+            <li><a href="#" onclick="showPage('services'); return false;">Orthodontics</a></li>
+            <li><a href="#" onclick="showPage('services'); return false;">Dental Implants</a></li>
+            <li><a href="#" onclick="showPage('services'); return false;">Teeth Whitening</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact</h3>
+          <address>
+            <p>128 Ivory Lane, Suite 4<br />New York, NY 10001</p>
+            <p><a href="tel:+12125550199">(212) 555-0199</a></p>
+            <p><a href="mailto:hello@luminadent.com">hello@luminadent.com</a></p>
+          </address>
+          <p class="hours"><strong>Mon–Fri:</strong> 8am – 7pm<br /><strong>Sat:</strong> 9am – 4pm</p>
+        </div>
+      </div>
+      <div class="footer-bottom container">
+        <p>© 2025 LuminaDent. All rights reserved.</p>
+        <p>Privacy Policy · Terms of Service</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: ABOUT
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-about">
+    <main id="main-about">
+
+      <!-- PAGE HERO -->
+      <section class="page-hero" aria-labelledby="about-hero-heading">
+        <div class="page-hero-bg">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1800&auto=format&fit=crop"
+               alt="LuminaDent clinic reception area" loading="eager" />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="page-hero-content">
+          <p class="label reveal">Our Story</p>
+          <h1 id="about-hero-heading" class="reveal reveal-delay-1">About <em>LuminaDent</em></h1>
+          <p class="reveal reveal-delay-2">Two decades of compassionate, expert dental care in the heart of New York.</p>
+        </div>
+      </section>
+
+      <!-- CLINIC INTRO -->
+      <section class="clinic-intro section-gap">
+        <div class="container two-col">
+          <div class="text-col reveal">
+            <p class="label">Who We Are</p>
+            <h2>A Legacy of<br /><em>Dental Excellence</em></h2>
+            <p>LuminaDent was founded in 2004 with a single mission: to provide world-class dental care in a space where patients feel genuinely at home. Over two decades, we've grown into a multi-specialty practice with a team of 12 dedicated specialists.</p>
+            <p>We believe exceptional dentistry is more than technical skill—it's listening, empathy, and treating every patient as an individual.</p>
+          </div>
+          <div class="image-col reveal reveal-delay-1">
+            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&auto=format&fit=crop"
+                 alt="LuminaDent dental team in a modern clinic setting" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- MISSION VISION VALUES -->
+      <section class="mvv section-gap" aria-labelledby="mvv-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="label">Our Foundation</p>
+            <h2 id="mvv-heading">Mission, Vision &amp; Values</h2>
+          </div>
+          <div class="mvv-grid">
+            <div class="mvv-card reveal">
+              <div class="mvv-icon">◈</div>
+              <h3>Mission</h3>
+              <p>To deliver exceptional, patient-centered dental care through advanced technology, continuous education, and genuine compassion—making every visit a positive experience.</p>
+            </div>
+            <div class="mvv-card reveal reveal-delay-1">
+              <div class="mvv-icon">◭</div>
+              <h3>Vision</h3>
+              <p>To be the most trusted dental practice in New York—recognized not only for clinical excellence but for the lasting relationships we build with every patient.</p>
+            </div>
+            <div class="mvv-card reveal reveal-delay-2">
+              <div class="mvv-icon">⬡</div>
+              <h3>Values</h3>
+              <p>Integrity, empathy, innovation, and continuous improvement guide every decision we make—from treatment plans to the way we answer the phone.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM -->
+      <section class="team section-gap" aria-labelledby="team-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="label">Our Experts</p>
+            <h2 id="team-heading">Meet the Team</h2>
+          </div>
+          <div class="team-grid">
+            <article class="team-card reveal">
+              <div class="team-img-wrap">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&auto=format&fit=crop&q=80" alt="Dr. Elena Hart" loading="lazy" />
+              </div>
+              <div class="team-info">
+                <h3>Dr. Elena Hart</h3>
+                <p class="team-role">Lead Dentist &amp; Founder</p>
+                <p>20+ years of experience in general and cosmetic dentistry. Columbia University School of Dental Medicine.</p>
+              </div>
+            </article>
+            <article class="team-card reveal reveal-delay-1">
+              <div class="team-img-wrap">
+                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&auto=format&fit=crop&q=80" alt="Dr. Marcus Chen" loading="lazy" />
+              </div>
+              <div class="team-info">
+                <h3>Dr. Marcus Chen</h3>
+                <p class="team-role">Orthodontics Specialist</p>
+                <p>Board-certified orthodontist specializing in Invisalign and complex alignment cases. NYU Dental School.</p>
+              </div>
+            </article>
+            <article class="team-card reveal reveal-delay-2">
+              <div class="team-img-wrap">
+                <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&auto=format&fit=crop&q=80" alt="Dr. Priya Nair" loading="lazy" />
+              </div>
+              <div class="team-info">
+                <h3>Dr. Priya Nair</h3>
+                <p class="team-role">Implant &amp; Oral Surgeon</p>
+                <p>Specializes in full-mouth restoration and complex implant cases. Trained at Harvard School of Dental Medicine.</p>
+              </div>
+            </article>
+            <article class="team-card reveal reveal-delay-3">
+              <div class="team-img-wrap">
+                <img src="https://images.unsplash.com/photo-1643297654416-05795d62e39c?w=400&auto=format&fit=crop&q=80" alt="Dr. James Webb" loading="lazy" />
+              </div>
+              <div class="team-info">
+                <h3>Dr. James Webb</h3>
+                <p class="team-role">Cosmetic Dentistry</p>
+                <p>Expert in porcelain veneers, smile design, and aesthetic restorations. Published author in cosmetic dentistry.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-band" aria-labelledby="cta-about-heading">
+        <div class="container">
+          <div class="cta-band-inner reveal">
+            <h2 id="cta-about-heading">Ready to Meet Our Team?</h2>
+            <p>Schedule a consultation and experience the LuminaDent difference.</p>
+            <a href="#" class="btn-primary btn-large" onclick="showPage('contact'); return false;">Book a Consultation</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-grid container">
+        <div class="footer-brand">
+          <a href="#" class="logo" onclick="showPage('home'); return false;"><span class="logo-icon">✦</span><span class="logo-text">Lumina<em>Dent</em></span></a>
+          <p>Modern dental care designed around your comfort, confidence, and long-term health.</p>
+          <div class="social-links"><a href="#">f</a><a href="#">◎</a><a href="#">✕</a></div>
+        </div>
+        <div class="footer-col"><h3>Quick Links</h3><ul>
+          <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+          <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Services</a></li>
+          <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h3>Services</h3><ul>
+          <li><a href="#" onclick="showPage('services'); return false;">General Dentistry</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Cosmetic Dentistry</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Orthodontics</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Dental Implants</a></li>
+        </ul></div>
+        <div class="footer-col"><h3>Contact</h3><address>
+          <p>128 Ivory Lane, Suite 4<br />New York, NY 10001</p>
+          <p><a href="tel:+12125550199">(212) 555-0199</a></p>
+          <p><a href="mailto:hello@luminadent.com">hello@luminadent.com</a></p>
+        </address>
+        <p class="hours"><strong>Mon–Fri:</strong> 8am – 7pm<br /><strong>Sat:</strong> 9am – 4pm</p></div>
+      </div>
+      <div class="footer-bottom container">
+        <p>© 2025 LuminaDent. All rights reserved.</p>
+        <p>Privacy Policy · Terms of Service</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: SERVICES
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-services">
+    <main id="main-services">
+
+      <section class="page-hero" aria-labelledby="services-hero-heading">
+        <div class="page-hero-bg">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffbb0b78d8c?w=1800&auto=format&fit=crop"
+               alt="Dental services" loading="eager" />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="page-hero-content">
+          <p class="label reveal">What We Offer</p>
+          <h1 id="services-hero-heading" class="reveal reveal-delay-1">Our <em>Services</em></h1>
+          <p class="reveal reveal-delay-2">Comprehensive dental care tailored to every stage of life.</p>
+        </div>
+      </section>
+
+      <section class="section-gap">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="label">Full Spectrum Care</p>
+            <h2>Everything Your Smile Needs</h2>
+          </div>
+          <div class="services-full-grid">
+            <article class="service-card-full reveal">
+              <div class="service-icon">⬡</div>
+              <h3>General Dentistry</h3>
+              <p>Routine check-ups, professional cleanings, cavity treatments, and preventive care to maintain optimal oral health for the whole family.</p>
+            </article>
+            <article class="service-card-full reveal reveal-delay-1">
+              <div class="service-icon">◈</div>
+              <h3>Cosmetic Dentistry</h3>
+              <p>Porcelain veneers, composite bonding, smile makeovers, and professional teeth whitening to help you love the smile you show the world.</p>
+            </article>
+            <article class="service-card-full reveal reveal-delay-2">
+              <div class="service-icon">◭</div>
+              <h3>Orthodontics</h3>
+              <p>Invisalign clear aligners, traditional metal braces, and retainers for children, teens, and adults seeking straighter, healthier smiles.</p>
+            </article>
+            <article class="service-card-full reveal">
+              <div class="service-icon">⬨</div>
+              <h3>Dental Implants</h3>
+              <p>Single implants, implant-supported bridges, and full-arch restoration using state-of-the-art titanium technology for permanent results.</p>
+            </article>
+            <article class="service-card-full reveal reveal-delay-1">
+              <div class="service-icon">◇</div>
+              <h3>Teeth Whitening</h3>
+              <p>In-office professional whitening and custom take-home trays for noticeably brighter results in as little as one visit.</p>
+            </article>
+            <article class="service-card-full reveal reveal-delay-2">
+              <div class="service-icon">△</div>
+              <h3>Emergency Dentistry</h3>
+              <p>Same-day appointments for dental emergencies including severe toothache, broken teeth, lost fillings, and dental trauma.</p>
+            </article>
+            <article class="service-card-full reveal">
+              <div class="service-icon">○</div>
+              <h3>Pediatric Dentistry</h3>
+              <p>Gentle, child-friendly dental care designed to build positive experiences and lifelong healthy habits from the very first visit.</p>
+            </article>
+            <article class="service-card-full reveal reveal-delay-1">
+              <div class="service-icon">◻</div>
+              <h3>Periodontal Care</h3>
+              <p>Deep cleaning, gum disease treatment, and ongoing maintenance to protect your gums and the foundation of your smile.</p>
+            </article>
+            <article class="service-card-full reveal reveal-delay-2">
+              <div class="service-icon">✦</div>
+              <h3>Oral Surgery</h3>
+              <p>Wisdom tooth extractions, bone grafting, and minor oral surgical procedures performed with precision and expert post-op care.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band" aria-labelledby="cta-services-heading">
+        <div class="container">
+          <div class="cta-band-inner reveal">
+            <h2 id="cta-services-heading">Not Sure Which Service You Need?</h2>
+            <p>Book a free consultation and we'll create a personalized treatment plan just for you.</p>
+            <a href="#" class="btn-primary btn-large" onclick="showPage('contact'); return false;">Book a Free Consultation</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-grid container">
+        <div class="footer-brand">
+          <a href="#" class="logo" onclick="showPage('home'); return false;"><span class="logo-icon">✦</span><span class="logo-text">Lumina<em>Dent</em></span></a>
+          <p>Modern dental care designed around your comfort, confidence, and long-term health.</p>
+          <div class="social-links"><a href="#">f</a><a href="#">◎</a><a href="#">✕</a></div>
+        </div>
+        <div class="footer-col"><h3>Quick Links</h3><ul>
+          <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+          <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Services</a></li>
+          <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h3>Services</h3><ul>
+          <li><a href="#" onclick="showPage('services'); return false;">General Dentistry</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Cosmetic Dentistry</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Orthodontics</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Dental Implants</a></li>
+        </ul></div>
+        <div class="footer-col"><h3>Contact</h3><address>
+          <p>128 Ivory Lane, Suite 4<br />New York, NY 10001</p>
+          <p><a href="tel:+12125550199">(212) 555-0199</a></p>
+          <p><a href="mailto:hello@luminadent.com">hello@luminadent.com</a></p>
+        </address>
+        <p class="hours"><strong>Mon–Fri:</strong> 8am – 7pm<br /><strong>Sat:</strong> 9am – 4pm</p></div>
+      </div>
+      <div class="footer-bottom container">
+        <p>© 2025 LuminaDent. All rights reserved.</p>
+        <p>Privacy Policy · Terms of Service</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       PAGE: CONTACT
+  ═══════════════════════════════════════════ -->
+  <div class="page" id="page-contact">
+    <main id="main-contact">
+
+      <section class="page-hero" aria-labelledby="contact-hero-heading">
+        <div class="page-hero-bg">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1800&auto=format&fit=crop"
+               alt="LuminaDent clinic" loading="eager" />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="page-hero-content">
+          <p class="label reveal">Get in Touch</p>
+          <h1 id="contact-hero-heading" class="reveal reveal-delay-1">Book Your <em>Appointment</em></h1>
+          <p class="reveal reveal-delay-2">We're here to help. Reach out and we'll get back to you within 24 hours.</p>
+        </div>
+      </section>
+
+      <section class="section-gap">
+        <div class="container">
+          <div class="contact-layout">
+
+            <div class="contact-info reveal">
+              <p class="label">Contact Information</p>
+              <h2>Let's Talk<br /><em>About Your Smile</em></h2>
+              <p>Whether you have a question about our services, want to book an appointment, or just need some advice, our team is here for you.</p>
+
+              <div class="contact-details">
+                <div class="contact-detail">
+                  <div class="contact-detail-icon">📍</div>
+                  <div class="contact-detail-text">
+                    <h4>Address</h4>
+                    <p>128 Ivory Lane, Suite 4<br />New York, NY 10001</p>
+                  </div>
+                </div>
+                <div class="contact-detail">
+                  <div class="contact-detail-icon">📞</div>
+                  <div class="contact-detail-text">
+                    <h4>Phone</h4>
+                    <a href="tel:+12125550199">(212) 555-0199</a>
+                  </div>
+                </div>
+                <div class="contact-detail">
+                  <div class="contact-detail-icon">✉️</div>
+                  <div class="contact-detail-text">
+                    <h4>Email</h4>
+                    <a href="mailto:hello@luminadent.com">hello@luminadent.com</a>
+                  </div>
+                </div>
+                <div class="contact-detail">
+                  <div class="contact-detail-icon">🕐</div>
+                  <div class="contact-detail-text">
+                    <h4>Hours</h4>
+                    <p>Mon–Fri: 8am – 7pm<br />Saturday: 9am – 4pm<br />Sunday: Closed</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap reveal reveal-delay-1">
+              <h3>Book an Appointment</h3>
+              <form onsubmit="handleForm(event)">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fname">First Name</label>
+                    <input type="text" id="fname" placeholder="Jane" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="lname">Last Name</label>
+                    <input type="text" id="lname" placeholder="Doe" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="jane@email.com" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="(212) 000-0000" />
+                  </div>
+                </div>
+                <div class="form-group full">
+                  <label for="service">Service</label>
+                  <select id="service">
+                    <option value="">Select a service…</option>
+                    <option>General Dentistry</option>
+                    <option>Cosmetic Dentistry</option>
+                    <option>Orthodontics</option>
+                    <option>Dental Implants</option>
+                    <option>Teeth Whitening</option>
+                    <option>Emergency Dentistry</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label for="message">Message</label>
+                  <textarea id="message" placeholder="Tell us about your dental concerns or preferred appointment time…"></textarea>
+                </div>
+                <button type="submit" class="btn-primary form-submit">Send Message</button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-grid container">
+        <div class="footer-brand">
+          <a href="#" class="logo" onclick="showPage('home'); return false;"><span class="logo-icon">✦</span><span class="logo-text">Lumina<em>Dent</em></span></a>
+          <p>Modern dental care designed around your comfort, confidence, and long-term health.</p>
+          <div class="social-links"><a href="#">f</a><a href="#">◎</a><a href="#">✕</a></div>
+        </div>
+        <div class="footer-col"><h3>Quick Links</h3><ul>
+          <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+          <li><a href="#" onclick="showPage('about'); return false;">About Us</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Services</a></li>
+          <li><a href="#" onclick="showPage('contact'); return false;">Contact</a></li>
+        </ul></div>
+        <div class="footer-col"><h3>Services</h3><ul>
+          <li><a href="#" onclick="showPage('services'); return false;">General Dentistry</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Cosmetic Dentistry</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Orthodontics</a></li>
+          <li><a href="#" onclick="showPage('services'); return false;">Dental Implants</a></li>
+        </ul></div>
+        <div class="footer-col"><h3>Contact</h3><address>
+          <p>128 Ivory Lane, Suite 4<br />New York, NY 10001</p>
+          <p><a href="tel:+12125550199">(212) 555-0199</a></p>
+          <p><a href="mailto:hello@luminadent.com">hello@luminadent.com</a></p>
+        </address>
+        <p class="hours"><strong>Mon–Fri:</strong> 8am – 7pm<br /><strong>Sat:</strong> 9am – 4pm</p></div>
+      </div>
+      <div class="footer-bottom container">
+        <p>© 2025 LuminaDent. All rights reserved.</p>
+        <p>Privacy Policy · Terms of Service</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       SCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    /* ── Page navigation ── */
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + name).classList.add('active');
+
+      // Update active nav link
+      document.querySelectorAll('.nav-link').forEach(l => {
+        l.classList.toggle('active', l.dataset.page === name);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // Re-trigger reveal animations for the new page
+      setTimeout(triggerReveals, 50);
+    }
+
+    /* ── Reveal on scroll ── */
+    function triggerReveals() {
+      const reveals = document.querySelectorAll('.page.active .reveal:not(.visible)');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      reveals.forEach(el => observer.observe(el));
+    }
+
+    triggerReveals();
+
+    /* ── Header scroll shadow ── */
+    window.addEventListener('scroll', () => {
+      document.getElementById('site-header').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* ── Hamburger ── */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      mobileMenu.setAttribute('aria-hidden', !isOpen);
+    });
+
+    function closeMobile() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', false);
+      mobileMenu.setAttribute('aria-hidden', true);
+    }
+
+    /* ── Contact form ── */
+    function handleForm(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#7a6248';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Send Message';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
